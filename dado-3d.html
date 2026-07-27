@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dado 3D</title>
+<script type="module" src="dice-faces.js"></script>
+
+<style>
+body {
+background: #f2f1ea;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+font-family: sans-serif;
+gap: 24px;
+  }
+
+/* ===== TAMAÑO DEL DADO ===== */
+/* Si cambias este valor, cambia también translateZ (debe ser la mitad) */
+:root {
+--size: 150px;
+  }
+
+.scene {
+perspective: 800px;
+  }
+
+.cube {
+width: var(--size);
+height: var(--size);
+position: relative;
+transform-style: preserve-3d;
+transition: transform 1.1s cubic-bezier(.3, 1.4, .4, 1);
+transform: rotateX(0deg) rotateY(0deg);
+  }
+
+.face {
+position: absolute;
+width: var(--size);
+height: var(--size);
+border-radius: 12px;
+border: 1px solid #ccc;
+box-sizing: border-box;
+overflow: hidden; /* recorta el SVG a las esquinas redondeadas */
+  }
+
+/* El SVG que inyecta dice-faces.js debe llenar toda la cara */
+.face svg {
+width: 100%;
+height: 100%;
+display: block;
+}
+
+/* ===== POSICIÓN DE CADA CARA EN EL CUBO ===== */
+/* Ya no van con background-image: el número (data-n) es la cara del
+   dado que dice-faces.js va a dibujar ahí con JS */
+.face[data-n="1"] { transform: rotateY(0deg)    translateZ(calc(var(--size) / 2)); }
+.face[data-n="4"] { transform: rotateY(180deg)  translateZ(calc(var(--size) / 2)); }
+.face[data-n="3"] { transform: rotateY(90deg)   translateZ(calc(var(--size) / 2)); }
+.face[data-n="5"] { transform: rotateY(-90deg)  translateZ(calc(var(--size) / 2)); }
+.face[data-n="6"] { transform: rotateX(90deg)   translateZ(calc(var(--size) / 2)); }
+.face[data-n="2"] { transform: rotateX(-90deg)  translateZ(calc(var(--size) / 2)); }
+
+#result {
+font-size: 15px;
+color: #555;
+  }
+#result b {
+color: #111;
+  }
+
+button {
+padding: 10px 22px;
+font-size: 15px;
+border-radius: 8px;
+border: 1px solid #ccc;
+background: white;
+cursor: pointer;
+  }
+button:hover {
+background: #eee;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+<div class="cube" id="cube">
+<div class="face" data-n="1"></div>
+<div class="face" data-n="2"></div>
+<div class="face" data-n="3"></div>
+<div class="face" data-n="4"></div>
+<div class="face" data-n="5"></div>
+<div class="face" data-n="6"></div>
+</div>
+</div>
+
+<div id="result">Cara al frente: <b id="result-num">1</b></div>
+
+<button id="rollBtn">Tirar el dado</button>
+
+<script type="module">
+import { renderDiceFace } from "./dice-faces.js";
+
+const cube = document.getElementById('cube');
+const resultEl = document.getElementById('result-num');
+
+// Dibuja las 6 caras del dado con SVG en vez de imágenes de fondo.
+// El tercer parámetro va vacío porque el tamaño ya lo controla el CSS
+// (.face svg { width:100%; height:100%; }), no clases de Tailwind.
+document.querySelectorAll('.face').forEach((el) => {
+  const n = el.dataset.n;
+  renderDiceFace(`.face[data-n="${n}"]`, Number(n), "");
+});
+
+// Transform "base" que trae cada cara al frente (mirando a la cámara).
+// Es el inverso exacto del transform que tiene esa cara en el CSS de arriba.
+// Si cambias el transform de una cara en el CSS, actualiza su base aquí también.
+const base = {
+  1: { x: 0,   y: 0 },
+  4: { x: 0,   y: 180 },
+  3: { x: 0,   y: -90 },
+  5: { x: 0,   y: 90 },
+  6: { x: -90, y: 0 },
+  2: { x: 90,  y: 0 }
+};
+
+document.getElementById('rollBtn').addEventListener('click', () => {
+  const nums = [1, 2, 3, 4, 5, 6];
+  const pick = nums[Math.floor(Math.random() * 6)];
+  const b = base[pick];
+
+  // Vueltas extra de relleno (2 a 4 vueltas completas por eje).
+  // rotateX(90deg) y rotateX(450deg) terminan en la misma orientación,
+  // así que sumar múltiplos de 360 no cambia qué cara queda al frente.
+  const spinX = (2 + Math.floor(Math.random() * 3)) * 360 * (Math.random() < 0.5 ? 1 : -1);
+  const spinY = (2 + Math.floor(Math.random() * 3)) * 360 * (Math.random() < 0.5 ? 1 : -1);
+
+  cube.style.transform = `rotateX(${b.x + spinX}deg) rotateY(${b.y + spinY}deg)`;
+  resultEl.textContent = pick;
+});
+</script>
+
+</body>
+</html>

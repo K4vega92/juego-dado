@@ -1,0 +1,174 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Implementar `tirarDado()`": [
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052136535
+      },
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052342612
+      }
+    ],
+    "1.2 Implementar `rotacionBase(valor)`": [
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052343446
+      }
+    ],
+    "1.3 Implementar `generarVueltasAleatorias()`": [
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052344429
+      }
+    ],
+    "1.4 Implementar `calcularRotacionFinal(valor, vueltasX, vueltasY)`": [
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052344897
+      }
+    ],
+    "1. Implementar lógica pura del dado (`logica/dado.js`)": [
+      {
+        "executionId": "2963acd5-1d29-415e-ac8b-a7cb53e582c6",
+        "chatSessionId": "sess_68c555b9-48c6-4175-9826-60b76b4b2e9d",
+        "timestamp": 1785052344928
+      }
+    ],
+    "2.1 Implementar `crearEstadoInicial()`": [
+      {
+        "executionId": "bf59efb8-6969-463e-9b3c-a8a73717e7b9",
+        "chatSessionId": "sess_bd9decc4-7879-4c66-afb9-890e69821239",
+        "timestamp": 1785089054365
+      }
+    ],
+    "3. Checkpoint - lógica de dado y partida completa": [
+      {
+        "executionId": "27caf2c5-bfef-449f-92a0-b2165043427f",
+        "chatSessionId": "sess_73f78968-3000-4a88-b178-ecaf7020eb00",
+        "timestamp": 1785089334863
+      },
+      {
+        "executionId": "27caf2c5-bfef-449f-92a0-b2165043427f",
+        "chatSessionId": "sess_73f78968-3000-4a88-b178-ecaf7020eb00",
+        "timestamp": 1785089524504
+      }
+    ],
+    "4.1 Implementar `inyectarEstilosCubo()`": [
+      {
+        "executionId": "675e9c61-7625-4c6e-94ba-6a7ea0415942",
+        "chatSessionId": "sess_3eaa24d4-e4a5-4279-9d6f-31517deb7d1e",
+        "timestamp": 1785089682692
+      },
+      {
+        "executionId": "675e9c61-7625-4c6e-94ba-6a7ea0415942",
+        "chatSessionId": "sess_3eaa24d4-e4a5-4279-9d6f-31517deb7d1e",
+        "timestamp": 1785090007325
+      }
+    ],
+    "4. Extraer el CSS dedicado del cubo 3D (dentro de `screens/jugar-con-amigo.js`)": [
+      {
+        "executionId": "675e9c61-7625-4c6e-94ba-6a7ea0415942",
+        "chatSessionId": "sess_3eaa24d4-e4a5-4279-9d6f-31517deb7d1e",
+        "timestamp": 1785090007365
+      }
+    ],
+    "5.2 Implementar `animarCubo(valor, onTerminar)` con corrección de timing": [
+      {
+        "executionId": "0452c950-1b57-43a4-b557-84be071eafae",
+        "chatSessionId": "sess_321a5df8-33b0-4e08-9584-55a4c0643624",
+        "timestamp": 1785104279271
+      },
+      {
+        "executionId": "0452c950-1b57-43a4-b557-84be071eafae",
+        "chatSessionId": "sess_321a5df8-33b0-4e08-9584-55a4c0643624",
+        "timestamp": 1785104407302
+      }
+    ],
+    "5.3 Implementar `manejarClicTirar()`": [
+      {
+        "executionId": "f01e2014-8a2d-4d88-98f3-39eb259740f9",
+        "chatSessionId": "sess_5f78854f-0c4d-4c96-ad6e-0cd030d2c4e2",
+        "timestamp": 1785104549185
+      },
+      {
+        "executionId": "f01e2014-8a2d-4d88-98f3-39eb259740f9",
+        "chatSessionId": "sess_5f78854f-0c4d-4c96-ad6e-0cd030d2c4e2",
+        "timestamp": 1785104682797
+      }
+    ],
+    "5.4 Implementar `manejarClicNumero(jugadorIdx, numero)` y el mensaje de error no bloqueante": [
+      {
+        "executionId": "8ad816ad-9a3e-4c0a-9528-64467203745d",
+        "chatSessionId": "sess_5a037fdd-97f3-46cb-aa3b-4f8d22016a6e",
+        "timestamp": 1785104823849
+      },
+      {
+        "executionId": "8ad816ad-9a3e-4c0a-9528-64467203745d",
+        "chatSessionId": "sess_5a037fdd-97f3-46cb-aa3b-4f8d22016a6e",
+        "timestamp": 1785105171890
+      }
+    ],
+    "5.5 Implementar el bloqueo de interacciones por estado": [
+      {
+        "executionId": "062f5b11-aebb-47fc-a12e-40b25a44c6f9",
+        "chatSessionId": "sess_a9722050-27ab-4759-b855-38038cc4f50a",
+        "timestamp": 1785105553194
+      },
+      {
+        "executionId": "062f5b11-aebb-47fc-a12e-40b25a44c6f9",
+        "chatSessionId": "sess_a9722050-27ab-4759-b855-38038cc4f50a",
+        "timestamp": 1785105719308
+      }
+    ],
+    "5.6 Implementar declaración de ganador, mensajes GANASTE/PERDISTE y modal de resumen": [
+      {
+        "executionId": "5972e93a-1718-415c-93c1-c9c8c40f8bb3",
+        "chatSessionId": "sess_f5186ec3-a464-4054-ac38-aa1f85c1108b",
+        "timestamp": 1785106018276
+      },
+      {
+        "executionId": "5972e93a-1718-415c-93c1-c9c8c40f8bb3",
+        "chatSessionId": "sess_f5186ec3-a464-4054-ac38-aa1f85c1108b",
+        "timestamp": 1785106412990
+      }
+    ],
+    "5.7 Aplicar el layout responsivo con Tailwind": [
+      {
+        "executionId": "4aef056e-69c0-41b7-8512-7ccdf0f74c88",
+        "chatSessionId": "sess_899d23f6-c5e6-45fd-bda2-698e2a2bd6c5",
+        "timestamp": 1785107114515
+      },
+      {
+        "executionId": "9406449f-f25e-4b54-92f3-2ff23e73c455",
+        "chatSessionId": "sess_4b490fab-f591-46c8-bca8-8513fb876b4d",
+        "timestamp": 1785107781869
+      }
+    ],
+    "6. Checkpoint - pantalla completa": [
+      {
+        "executionId": "536ff24f-baf4-4417-9caa-0977e8c87b73",
+        "chatSessionId": "sess_e895a505-2469-402d-bf7f-d7d4d79a1f5c",
+        "timestamp": 1785109769380
+      },
+      {
+        "executionId": "536ff24f-baf4-4417-9caa-0977e8c87b73",
+        "chatSessionId": "sess_e895a505-2469-402d-bf7f-d7d4d79a1f5c",
+        "timestamp": 1785109861506
+      }
+    ],
+    "8.1 Verificar render inicial, dado y mensajes de estado": [
+      {
+        "executionId": "248d7e79-4c9c-40ed-ab60-087cd6d2a221",
+        "chatSessionId": "sess_4a9495ea-aa85-4c39-9b5f-72e1bb71cff6",
+        "timestamp": 1785110610332
+      }
+    ]
+  }
+}
