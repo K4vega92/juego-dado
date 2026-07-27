@@ -26,6 +26,12 @@ juego se reinicia al recargar la página.
   que produce cada lanzamiento del dado.
 - **Tablero_Jugador**: Panel que muestra los números del 1 al 6 para
   un jugador. Cada jugador tiene exactamente un Tablero_Jugador.
+- **Etiqueta_Jugador**: Texto fijo mostrado en la parte superior de
+  cada Tablero_Jugador (`#etiqueta-jugador-0` con el texto "Jugador 1"
+  para el Tablero_Jugador con atributo `data-jugador="0"`,
+  `#etiqueta-jugador-1` con el texto "Jugador 2" para el que tiene
+  `data-jugador="1"`), cuyo color indica si dicho Tablero_Jugador
+  pertenece al Jugador_Activo o al Jugador_Inactivo.
 - **Número_Tachado**: Un número (1-6) de un Tablero_Jugador que ya fue
   marcado como tachado durante la partida.
 - **Jugador_Activo**: El jugador al que le corresponde lanzar el dado
@@ -142,6 +148,31 @@ el progreso de la partida y evitar jugar fuera de turno.
    interacción.
 7. THE Tablero_Jugador SHALL mostrar siempre los números del 1 al 6,
    distinguiendo visualmente los que son Número_Tachado de los que no.
+8. THE Sistema SHALL mostrar, en la parte superior de cada
+   Tablero_Jugador, una Etiqueta_Jugador (`#etiqueta-jugador-0` para
+   el Tablero_Jugador con `data-jugador="0"`, `#etiqueta-jugador-1`
+   para el que tiene `data-jugador="1"`) con el texto fijo "Jugador 1"
+   o "Jugador 2" respectivamente, visible durante toda la Partida sin
+   excepción de estado (incluyendo animación en curso y partida
+   terminada).
+9. THE Sistema SHALL aplicar a la Etiqueta_Jugador del Tablero_Jugador
+   que pertenece al Jugador_Activo la clase Tailwind `text-blue-500`
+   (el mismo tono que el `ring-blue-500` del resaltado definido en el
+   Requirement 4.4), y a la Etiqueta_Jugador del Tablero_Jugador que
+   pertenece al Jugador_Inactivo la clase Tailwind `text-gray-500`.
+10. WHEN cambia el Jugador_Activo, THE Sistema SHALL actualizar las
+    clases de color de ambas Etiqueta_Jugador de forma que, en
+    cualquier render observable de la pantalla, el color de cada
+    Etiqueta_Jugador sea siempre consistente con el resaltado
+    `ring-2 ring-blue-500` del Tablero_Jugador correspondiente (nunca
+    debe existir un estado renderizado donde el color de una
+    Etiqueta_Jugador no coincida con si su Tablero_Jugador está o no
+    resaltado como activo).
+11. THE `#mensaje-estado` SHALL no contener en ningún momento un
+    texto que identifique explícitamente al Jugador_Activo o al
+    Jugador_Inactivo (por ejemplo "Jugador 1" o "es tu turno"), dado
+    que esa identificación la cubre exclusivamente la Etiqueta_Jugador
+    definida en los Requirements 4.8-4.10.
 
 ### Requirement 5: Lógica de turnos
 

@@ -202,6 +202,10 @@ function crearMarkupTablero(jugadorIdx) {
         role="status"
         class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-xl font-bold empty:hidden"
       ></p>
+      <p
+        id="etiqueta-jugador-${jugadorIdx}"
+        class="col-span-3 text-sm font-semibold text-center mb-1"
+      >Jugador ${jugadorIdx + 1}</p>
       ${celdas}
     </div>
   `;
@@ -226,7 +230,7 @@ function construirDOM(contenedor) {
     .join('');
 
   contenedor.innerHTML = `
-    <section class="flex flex-col items-center gap-4 p-4 md:gap-6 md:p-8">
+    <section class="flex min-h-screen flex-col items-center justify-center gap-4 p-4 md:gap-6 md:p-8">
       <p id="mensaje-estado" class="text-center text-lg font-medium" role="status"></p>
       <div class="tableros flex flex-col md:flex-row md:items-start md:justify-center gap-6 w-full max-w-4xl">
         ${crearMarkupTablero(0)}
@@ -268,6 +272,16 @@ function construirDOM(contenedor) {
  *   puede seguir mostrando el anillo mientras está deshabilitado por
  *   animación o por fin de partida (sección "Bloqueo de
  *   interacciones" de `design.md`).
+ * - La Etiqueta_Jugador (`#etiqueta-jugador-0`/`#etiqueta-jugador-1`,
+ *   texto fijo "Jugador 1"/"Jugador 2" agregado en
+ *   `crearMarkupTablero`) se colorea en el mismo cálculo de
+ *   `esActivo` que decide el `ring-2 ring-blue-500` del tablero:
+ *   `text-blue-500` si es la del Jugador_Activo, `text-gray-500` en
+ *   caso contrario, para que ambos indicadores queden siempre
+ *   sincronizados en cada render (Requirements 4.8, 4.9, 4.10). No
+ *   se ve afectada por `deshabilitado`: permanece visible aunque el
+ *   `.tablero` completo quede con `opacity-60 pointer-events-none`
+ *   (Requirement 4.8).
  * - Bloqueo de interacciones por estado (Tarea 5.5): cada `.tablero`
  *   calcula `deshabilitado = jugadorIdx !== estado.jugadorActivo ||
  *   estado.animacionEnCurso || estado.partidaTerminada` y lo aplica:
@@ -294,7 +308,21 @@ function construirDOM(contenedor) {
 function renderPantalla(estado) {
   const mensajeEl = document.getElementById('mensaje-estado');
   if (mensajeEl) {
-    mensajeEl.textContent = '¡Es tu turno! Presiona "Tirar el dado" para comenzar.';
+    // El mensaje se deriva del estado en vez de forzar siempre un
+    // texto fijo: si ya se reveló un Valor_Resultante (el giro más
+    // reciente terminó), se mantiene "Cara al frente: N" hasta el
+    // próximo giro (Requirement 2.4). Esto evita que este re-render
+    // -llamado también justo después de que `animarCubo` revela el
+    // resultado, para actualizar tableros/botón- sobrescriba ese
+    // mensaje con el texto genérico de turno antes de que el usuario
+    // llegue a verlo. Mientras la Animación_De_Tirada está en curso,
+    // `animarCubo` ya puso "Un giro lo cambia todo…" inmediatamente
+    // después de este render en el mismo flujo síncrono, así que no
+    // hace falta duplicar esa lógica aquí.
+    mensajeEl.textContent =
+      estado.valorResultante !== null
+        ? `Cara al frente: ${estado.valorResultante}`
+        : '¡Es tu turno! Presiona "Tirar el dado" para comenzar.';
   }
 
   document.querySelectorAll('.tablero').forEach((tableroEl) => {
@@ -303,6 +331,12 @@ function renderPantalla(estado) {
 
     tableroEl.classList.toggle('ring-2', esActivo);
     tableroEl.classList.toggle('ring-blue-500', esActivo);
+
+    const etiquetaEl = document.getElementById(`etiqueta-jugador-${jugadorIdx}`);
+    if (etiquetaEl) {
+      etiquetaEl.classList.toggle('text-blue-500', esActivo);
+      etiquetaEl.classList.toggle('text-gray-500', !esActivo);
+    }
 
     const deshabilitado =
       jugadorIdx !== estado.jugadorActivo || estado.animacionEnCurso || estado.partidaTerminada;
@@ -461,11 +495,15 @@ function mostrarMensajesResultado(estado, onFinalizar) {
 /**
  * Puebla la tarjeta interna de `#modal-resumen` con las estadísticas
  * de lanzamientos de ambos jugadores, distinguiendo visualmente al
- * ganador (verde) del perdedor (rojo) sin nombrarlos "Jugador
- * 1"/"Jugador 2" (Requirements 8.2), agrega los botones "Jugar otra
- * vez" (`#btn-jugar-otra-vez`, Requirement 8.3) y "Salir al menú"
- * (`#btn-salir-menu`, Requirement 8.4), y muestra el modal quitándole
- * el atributo `hidden`.
+ * ganador (verde) del perdedor (rojo): esa distinción por color sigue
+ * siendo la forma principal de diferenciarlos (Requirement 8.2). Junto
+ * al rol ("Ganador"/"Perdedor") también se muestra la Etiqueta_Jugador
+ * ("Jugador 1"/"Jugador 2") correspondiente, como información
+ * adicional derivada de `ganadorIdx`/`perdedorIdx`, consistente con la
+ * Etiqueta_Jugador ya usada en los tableros (Requirement 4.8). Además
+ * agrega los botones "Jugar otra vez" (`#btn-jugar-otra-vez`,
+ * Requirement 8.3) y "Salir al menú" (`#btn-salir-menu`, Requirement
+ * 8.4), y muestra el modal quitándole el atributo `hidden`.
  *
  * El contenido se reconstruye cada vez que se llama (en vez de
  * armarse una sola vez en `construirDOM`) para no tener que
@@ -491,11 +529,11 @@ function mostrarModalResumen(estado) {
       <h2 class="text-xl font-bold text-center mb-4">Resumen de la partida</h2>
       <div class="flex flex-col gap-3 mb-6">
         <div class="rounded-lg border-2 border-green-600 bg-green-50 p-3">
-          <p class="font-bold text-green-700">Ganador</p>
+          <p class="font-bold text-green-700">Ganador — Jugador ${ganadorIdx + 1}</p>
           <p class="text-sm text-green-700">Lanzamientos: ${lanzamientosGanador}</p>
         </div>
         <div class="rounded-lg border-2 border-red-600 bg-red-50 p-3">
-          <p class="font-bold text-red-700">Perdedor</p>
+          <p class="font-bold text-red-700">Perdedor — Jugador ${perdedorIdx + 1}</p>
           <p class="text-sm text-red-700">Lanzamientos: ${lanzamientosPerdedor}</p>
         </div>
       </div>

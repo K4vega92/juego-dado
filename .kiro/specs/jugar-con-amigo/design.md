@@ -160,7 +160,11 @@ exportadas):
   `document.head` si no existe todavía (idempotente, para permitir
   remontar la pantalla sin duplicar estilos).
 - `renderPantalla(estado)`: (re)genera el HTML de tableros, mensaje de
-  estado, botón tirar, y aplica clases de habilitado/deshabilitado.
+  estado, botón tirar, aplica clases de habilitado/deshabilitado, y
+  actualiza el color (`text-blue-500`/`text-gray-500`) de la
+  Etiqueta_Jugador de cada tablero en el mismo `if`/ternario que
+  aplica el `ring-2 ring-blue-500` del tablero activo (Requirements
+  4.8, 4.9, 4.10).
 - `animarCubo(valor, onTerminar)`: aplica la rotación calculada al
   `.cube`, escucha `transitionend` (con `{ once: true }`) y también
   arma un `setTimeout` de respaldo con la misma duración que la
@@ -229,8 +233,14 @@ Esta decisión hace que, en el momento en que `esperandoTachado` es
   </div>
   <button id="btn-tirar">Tirar el dado</button>
   <div class="tableros">
-    <div class="tablero" data-jugador="0">...6 números...</div>
-    <div class="tablero" data-jugador="1">...6 números...</div>
+    <div class="tablero" data-jugador="0">
+      <p id="etiqueta-jugador-0" class="...">Jugador 1</p>
+      ...6 números...
+    </div>
+    <div class="tablero" data-jugador="1">
+      <p id="etiqueta-jugador-1" class="...">Jugador 2</p>
+      ...6 números...
+    </div>
   </div>
   <div id="modal-resumen" hidden>...</div> (oculto hasta que termina la partida)
 </section>
@@ -360,6 +370,14 @@ no dispare el evento en ese caso).
   w-full max-w-xs` con estado activo resaltado vía
   `ring-2 ring-blue-500` (Requirement 4.4) y estado tachado vía
   `line-through opacity-40 bg-gray-100` en cada número.
+- Etiqueta_Jugador (`#etiqueta-jugador-0`/`#etiqueta-jugador-1`):
+  `text-sm font-semibold text-center mb-1` combinadas dinámicamente
+  con `text-blue-500` si ese tablero es el del Jugador_Activo o
+  `text-gray-500` si es el del Jugador_Inactivo (Requirements 4.8,
+  4.9). Este color se recalcula en cada `renderPantalla(estado)`
+  usando el mismo `if`/ternario que decide el `ring-2 ring-blue-500`
+  del tablero, para que ambos indicadores queden siempre sincronizados
+  en el mismo render (Requirement 4.10).
 - Botón Tirar: `px-6 py-3 rounded-lg bg-blue-600 text-white
   disabled:opacity-40 disabled:cursor-not-allowed`.
 - Modal de resumen: `fixed inset-0 flex items-center justify-center
@@ -452,3 +470,10 @@ navegador, siguiendo esta lista de casos:
   ejemplo con el cronómetro del teléfono o las devtools) que el
   tiempo entre el clic en Tirar y la revelación del número no supera
   los 2000ms (Requirement 3.1).
+- **Etiqueta de jugador:** cada tablero muestra "Jugador 1"/"Jugador 2"
+  visible en todo momento (incluyendo durante la animación y tras
+  declarar ganador), y el color de la etiqueta activa
+  (`text-blue-500`) siempre coincide con cuál tablero tiene el
+  `ring-2 ring-blue-500` (Requirements 4.8, 4.9, 4.10). Además,
+  `#mensaje-estado` nunca menciona explícitamente "Jugador 1"/"Jugador
+  2" ni identifica al jugador activo/inactivo (Requirement 4.11).

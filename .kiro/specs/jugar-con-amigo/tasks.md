@@ -72,7 +72,7 @@ No se modifica `dice-faces.js` en ningún paso.
     - Incluir comentarios que documenten qué regla corresponde a cada cara (1-6) y por qué cada propiedad (perspective, preserve-3d, rotateX/rotateY/translateZ por cara) no se puede expresar con clases de Tailwind
     - _Requirements: 3.2, 7.2, 7.3_
 
-- [ ] 5. Implementar el render y wiring de `screens/jugar-con-amigo.js`
+- [x] 5. Implementar el render y wiring de `screens/jugar-con-amigo.js`
   - [x] 5.1 Implementar `montarPantallaJugarConAmigo(contenedor, opciones)` y el render inicial
     - Construir el HTML de la pantalla: mensaje de estado, `.scene > .cube > .face` (6 caras con `data-n`, pintadas con `renderDiceFace` de `dice-faces.js` sin modificarlo), botón Tirar, y ambos `.tablero` con los números 1-6
     - Implementar `renderPantalla(estado)` distinguiendo visualmente los `Número_Tachado` y resaltando el tablero del `Jugador_Activo`
@@ -112,6 +112,11 @@ No se modifica `dice-faces.js` en ningún paso.
     - Aplicar las clases del diseño (contenedor raíz, fila de tableros + dado, grid de cada tablero, botón, modal y mensajes emergentes) asegurando que en móvil todo se apile sin scroll horizontal
     - _Requirements: 1.4, 7.1_
 
+  - [x] 5.8 Agregar la Etiqueta_Jugador ("Jugador 1"/"Jugador 2") a cada tablero
+    - Agregar dentro de `crearMarkupTablero` un elemento `#etiqueta-jugador-0`/`#etiqueta-jugador-1` con el texto fijo "Jugador 1"/"Jugador 2" en la parte superior de cada `.tablero`
+    - Actualizar `renderPantalla(estado)` para aplicar `text-blue-500` a la etiqueta del Tablero_Jugador del Jugador_Activo y `text-gray-500` a la del Jugador_Inactivo, en el mismo cálculo que ya decide el `ring-2 ring-blue-500` del tablero, de forma que ambos queden siempre sincronizados
+    - _Requirements: 4.8, 4.9, 4.10, 4.11_
+
 - [x] 6. Checkpoint - pantalla completa
   - Revisar manualmente que `screens/jugar-con-amigo.js` no contenga reglas del juego (todo delega a `logica/`) y preguntar al usuario si surgen dudas antes de integrar la pantalla en `main.js`.
 
@@ -124,20 +129,20 @@ No se modifica `dice-faces.js` en ningún paso.
     - Quitar el `<h1>Hello world!</h1>` de marcador de posición para que la Pantalla_Jugar_Con_Amigo sea el contenido visible dentro de `#app`
     - _Requirements: 1.1_
 
-- [ ] 8. Verificación manual final en el navegador
-  - [-] 8.1 Verificar render inicial, dado y mensajes de estado
+- [x] 8. Verificación manual final en el navegador
+  - [x] 8.1 Verificar render inicial, dado y mensajes de estado
     - Confirmar que al montar existen el cubo, el Botón_Tirar y ambos tableros con 1-6 sin tachados; que cada `.face` muestra el SVG de `renderDiceFace` sin haber modificado `dice-faces.js`; que durante la animación el mensaje es exactamente "Un giro lo cambia todo…" sin mostrar el resultado; y que al terminar el giro el mensaje cambia a "Cara al frente: N" con el valor correcto
     - _Requirements: 1.1, 2.1, 2.2, 2.3, 2.4_
 
-  - [ ] 8.2 Verificar tableros, turnos y mensajes de error
+  - [x] 8.2 Verificar tableros, turnos y mensajes de error
     - Confirmar que el tablero distingue visualmente los números tachados de los no tachados, que el tablero del `Jugador_Activo` se ve resaltado y el otro deshabilitado, que un doble clic en Tirar durante la animación se ignora, y que un Intento_De_Tachado incorrecto muestra el mensaje no bloqueante con el valor correcto y desaparece solo
     - _Requirements: 4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2_
 
-  - [ ] 8.3 Verificar condición de victoria y modal de resumen
+  - [x] 8.3 Verificar condición de victoria y modal de resumen
     - Jugar hasta completar un tablero y confirmar que aparecen "GANASTE" (verde) y "PERDISTE" (rojo) simultáneamente durante 4 segundos, que el Botón_Tirar y ambos tableros quedan deshabilitados, que luego se abre el modal de resumen distinguiendo estadísticas de ganador/perdedor, y que "Jugar otra vez" reinicia la partida sin recargar la página mientras "Salir al menú" dispara su callback
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 8.2, 8.3, 8.4, 8.5_
 
-  - [ ] 8.4 Cronometrar la duración de la Animación_De_Tirada
+  - [x] 8.4 Cronometrar la duración de la Animación_De_Tirada
     - Usando el cronómetro del teléfono o las devtools, confirmar en varias tiradas que el tiempo entre el clic en Tirar y la revelación del número no supera los 2000ms
     - _Requirements: 3.1_
 
@@ -166,8 +171,9 @@ No se modifica `dice-faces.js` en ningún paso.
     { "id": 10, "tasks": ["5.5"] },
     { "id": 11, "tasks": ["5.6"] },
     { "id": 12, "tasks": ["5.7"] },
-    { "id": 13, "tasks": ["7.1", "7.2"] },
-    { "id": 14, "tasks": ["8.1", "8.2", "8.3", "8.4"] }
+    { "id": 13, "tasks": ["5.8"] },
+    { "id": 14, "tasks": ["7.1", "7.2"] },
+    { "id": 15, "tasks": ["8.1", "8.2", "8.3", "8.4"] }
   ]
 }
 ```

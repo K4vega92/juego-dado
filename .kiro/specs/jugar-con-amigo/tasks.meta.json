@@ -168,6 +168,54 @@
         "executionId": "248d7e79-4c9c-40ed-ab60-087cd6d2a221",
         "chatSessionId": "sess_4a9495ea-aa85-4c39-9b5f-72e1bb71cff6",
         "timestamp": 1785110610332
+      },
+      {
+        "executionId": "248d7e79-4c9c-40ed-ab60-087cd6d2a221",
+        "chatSessionId": "sess_4a9495ea-aa85-4c39-9b5f-72e1bb71cff6",
+        "timestamp": 1785115001586
+      }
+    ],
+    "8.2 Verificar tableros, turnos y mensajes de error": [
+      {
+        "executionId": "c68a6e49-9125-49c5-b065-752fc9249ce0",
+        "chatSessionId": "sess_b1cbae60-dd1f-4961-8581-007048370f31",
+        "timestamp": 1785116597991
+      },
+      {
+        "executionId": "c68a6e49-9125-49c5-b065-752fc9249ce0",
+        "chatSessionId": "sess_b1cbae60-dd1f-4961-8581-007048370f31",
+        "timestamp": 1785117314039
+      }
+    ],
+    "8.3 Verificar condición de victoria y modal de resumen": [
+      {
+        "executionId": "18220b6d-728f-4f18-8f2d-3bd5d709a921",
+        "chatSessionId": "sess_b1cbae60-dd1f-4961-8581-007048370f31",
+        "timestamp": 1785118177805
+      },
+      {
+        "executionId": "18220b6d-728f-4f18-8f2d-3bd5d709a921",
+        "chatSessionId": "sess_b1cbae60-dd1f-4961-8581-007048370f31",
+        "timestamp": 1785118181687
+      }
+    ],
+    "8.4 Cronometrar la duración de la Animación_De_Tirada": [
+      {
+        "executionId": "718d4731-c73d-4578-96b2-c9ac854b0c61",
+        "chatSessionId": "sess_2c27f409-1e24-4f68-b2ce-a523c3ef1c75",
+        "timestamp": 1785118237787
+      },
+      {
+        "executionId": "718d4731-c73d-4578-96b2-c9ac854b0c61",
+        "chatSessionId": "sess_2c27f409-1e24-4f68-b2ce-a523c3ef1c75",
+        "timestamp": 1785118338922
+      }
+    ],
+    "8. Verificación manual final en el navegador": [
+      {
+        "executionId": "718d4731-c73d-4578-96b2-c9ac854b0c61",
+        "chatSessionId": "sess_2c27f409-1e24-4f68-b2ce-a523c3ef1c75",
+        "timestamp": 1785118338954
       }
     ]
   }
