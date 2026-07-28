@@ -28,5 +28,5 @@ Reglas del juego
   dado.
 - Gana el primer jugador que tache todos los números de su tablero.
 
-Modos de juego: jugar con un amigo (2 jugadores locales, mismo
-dispositivo) y jugar contra una IA/bot (mismas reglas).
+Modo de juego: jugar con un amigo (2 jugadores locales, mismo
+dispositivo).

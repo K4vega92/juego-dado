@@ -7,7 +7,7 @@ juego-dado/
     music/
     sounds/
   screens/       -> una pantalla por archivo, JS puro
-  logica/        -> lógica del dado, del bot/IA, etc.
+  logica/        -> lógica del dado
   main.js        -> llama y controla las screens
 
 ## Código ya construido
