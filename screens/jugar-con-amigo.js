@@ -76,6 +76,17 @@ import {
   reiniciarPartida,
 } from '../logica/partida.js';
 import { calcularRotacionFinal, generarVueltasAleatorias, tirarDado } from '../logica/dado.js';
+import {
+  crearDropdownConfiguracion,
+  inicializarDropdownConfiguracion,
+} from '../dropdown-configuracion.js';
+import {
+  getSonidoActivo,
+  setSonidoActivo,
+  getMusicaActiva,
+  setMusicaActiva,
+  reproducirSonido,
+} from '../logica/audio.js';
 
 /**
  * Inserta en `document.head` un `<style id="estilos-cubo-dado">` con
@@ -254,6 +265,7 @@ function construirDOM(contenedor) {
         <div class="bg-white rounded-xl p-6 w-full max-w-sm mx-4"></div>
       </div>
     </section>
+    ${crearDropdownConfiguracion()}
   `;
 
   [1, 2, 3, 4, 5, 6].forEach((n) => {
@@ -585,6 +597,30 @@ export function montarPantallaJugarConAmigo(contenedor, opciones = {}) {
   construirDOM(contenedor);
   renderPantalla(estado);
 
+  inicializarDropdownConfiguracion({
+    getSonidoActivo,
+    setSonidoActivo,
+    getMusicaActiva,
+    setMusicaActiva,
+    onSalir: manejarSalirAlMenu,
+  });
+
+  // Tarea 5.3: sonido de clic del Dropdown_De_Configuración
+  // (Requirement 10.1). Se acota a `#dropdown-config` y a
+  // `#modal-confirmar-salir` (no a toda la pantalla), porque el
+  // Requirement 10 no exige sonido de clic para los números del
+  // tablero, "Tirar el dado" ni los botones del modal de resumen, que
+  // ya tienen su propio comportamiento definido en specs anteriores.
+  [document.getElementById('dropdown-config'), document.getElementById('modal-confirmar-salir')].forEach(
+    (elementoEl) => {
+      elementoEl?.addEventListener('click', (evento) => {
+        if (evento.target.closest('button')) {
+          reproducirSonido('click');
+        }
+      });
+    }
+  );
+
   /**
    * Maneja el clic en el Botón_Tirar (Requirement 2.5, 5.2, 5.3).
    *
@@ -622,6 +658,7 @@ export function montarPantallaJugarConAmigo(contenedor, opciones = {}) {
     renderPantalla(estado);
 
     const valor = tirarDado();
+    reproducirSonido('dado');
 
     animarCubo(valor, (valorFinal) => {
       estado = registrarResultado(estado, valorFinal);
@@ -691,6 +728,7 @@ export function montarPantallaJugarConAmigo(contenedor, opciones = {}) {
     if (resultado.aceptado) {
       estado = resultado.estado;
       renderPantalla(estado);
+      reproducirSonido('click');
 
       if (estado.partidaTerminada) {
         mostrarMensajesResultado(estado, () => {

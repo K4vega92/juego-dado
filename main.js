@@ -1,12 +1,30 @@
 // main.js
 // Punto de entrada de DAZAR. Llama y controla las screens (screens/).
-// Las siguientes specs irán agregando aquí la lógica de arranque
-// (mostrar la pantalla inicial, manejar el flujo entre pantallas, etc.)
+// Actúa como Controlador_Principal: decide qué pantalla está montada
+// dentro de #app en cada momento y reemplaza su contenido en cada
+// transición de navegación (Menú_De_Inicio -> Pantalla_Instrucciones
+// -> Pantalla_Jugar_Con_Amigo, y los caminos de regreso).
 
+import { montarPantallaMenuInicio } from './screens/menu-inicio.js';
+import { montarPantallaInstrucciones } from './screens/instrucciones.js';
 import { montarPantallaJugarConAmigo } from './screens/jugar-con-amigo.js';
 
-// Todavía no existe una pantalla de menú principal en el proyecto,
-// así que `onSalirAlMenu` no tiene a dónde navegar por ahora. Se deja
-// como no-op intencional; una spec futura que agregue el menú
-// principal debe reemplazar esto por la navegación real.
-montarPantallaJugarConAmigo(document.getElementById('app'), { onSalirAlMenu: () => {} });
+const app = document.getElementById('app');
+
+function mostrarMenuInicio() {
+  montarPantallaMenuInicio(app, { onJugar: mostrarInstrucciones });
+}
+
+function mostrarInstrucciones() {
+  montarPantallaInstrucciones(app, {
+    onVolver: mostrarMenuInicio,
+    onSiguiente: mostrarJugarConAmigo,
+  });
+}
+
+function mostrarJugarConAmigo() {
+  montarPantallaJugarConAmigo(app, { onSalirAlMenu: mostrarMenuInicio });
+}
+
+mostrarMenuInicio();
+
