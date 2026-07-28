@@ -1,7 +1,7 @@
 # DAZAR - juego de dado digital, "solo el azar decide"
 
 <p align="center">
-  <img src="./assets/img/logo.png" alt="Logo DAZAR" width="180"/>
+  <img src="./assets/img/logo2.jpg" alt="Logo DAZAR" width="180"/>
 </p>
 
 <h1 align="center">🎲 DAZAR</h1>
